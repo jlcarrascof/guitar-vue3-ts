@@ -24,7 +24,10 @@
 
   onMounted(() => {
     guitars.value = db
-    guitar.value = db[3]
+    
+    if (db[3]) {
+      guitar.value = db[3]
+    }
 
     const cartStorage = localStorage.getItem('cart')
     if (cartStorage) {
@@ -40,11 +43,16 @@
     const existCart = cart.value.findIndex(product => product.id === selected.id)
 
     if (existCart >= 0) {
-      cart.value[existCart].cantidad!++
+      const product = cart.value[existCart]
+      if (product && product.cantidad !== undefined) {
+        product.cantidad++
+      }
     } else {
+      // aquí inicializamos cantidad explícitamente
       selected.cantidad = 1
       cart.value.push(selected)
     }
+ 
   }
 
   const decrementQuantity = (id: number): void => {
