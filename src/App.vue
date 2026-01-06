@@ -56,15 +56,19 @@
   }
 
   const decrementQuantity = (id: number): void => {
-    const index = cart.value.findIndex(product => product.id === id)
-    if (cart.value[index].cantidad! <= 1) return
-    cart.value[index].cantidad!--
+    const product = cart.value.find(p => p.id === id)
+    if (!product) return
+
+    if (product.cantidad! <= 1) return
+      product.cantidad!--
   }
 
   const incrementQuantity = (id: number): void => {
-    const index = cart.value.findIndex(product => product.id === id)
-    if (cart.value[index].cantidad! >= 5) return
-    cart.value[index].cantidad!++
+    const product = cart.value.find(p => p.id === id)
+    if (!product) return
+
+    if (product.cantidad! >= 5) return
+      product.cantidad!++
   }
 
   const deleteProduct = (id: number): void => {
@@ -78,6 +82,7 @@
 
 <template>
   <Header 
+    v-if="guitar"
     :cart="cart"
     :guitar="guitar"
     @increment-quantity="incrementQuantity"
